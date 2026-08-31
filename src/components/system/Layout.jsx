@@ -1,4 +1,5 @@
 import { ThemeProvider } from "./theme";
+import ConsentBanner from "./ConsentBanner";
 import Nav from "./Nav";
 import Footer from "./Footer";
 
@@ -20,6 +21,9 @@ export default function Layout({ children }) {
           {children}
         </main>
         <Footer />
+        {/* Rendered last so it is the final tab stop before the end of the
+            document, and outside <main> so it is not read as page content. */}
+        <ConsentBanner />
       </div>
     </ThemeProvider>
   );

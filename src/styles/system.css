@@ -2761,3 +2761,95 @@ html[data-rds-theme="dark"] .rds-glance-row-flag { background: rgb(253 63 66 / 0
   align-items: center;
   min-height: 24px;
 }
+
+/* ============================================================================
+   Analytics consent
+   ----------------------------------------------------------------------------
+   A docked bar, not an overlay. Procurement readers arrive on a capability
+   statement from a search result and should be able to read it without
+   dismissing anything, so this takes the bottom edge and leaves the page
+   usable behind it. z-index sits above the mega-menu (60) and the hero
+   switcher (90) but below the skip link (100), which must always win.
+
+   The bowl corner is top-left — the corner facing into the page — so the bar
+   carries the same single-signature geometry as every other surface here
+   rather than opting out of it.
+   ========================================================================= */
+.rds-consent {
+  position: fixed;
+  z-index: 95;
+  inset-inline: 0;
+  bottom: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--rule-strong);
+  border-radius: var(--r-bowl) 0 0 0;
+  box-shadow: 0 -12px 32px -20px rgb(0 0 0 / .45);
+  animation: rds-consent-in 240ms ease-out both;
+}
+
+@keyframes rds-consent-in {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* The bar is a fixed element that appears after load; sliding it in front of
+   someone who has asked for stillness is exactly the motion that guideline
+   exists to prevent. It still appears — only the travel is removed. */
+@media (prefers-reduced-motion: reduce) {
+  .rds-consent { animation: none; }
+}
+
+.rds-consent-inner {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: var(--s4) var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+}
+
+.rds-consent-title {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand-fg);
+  margin: 0 0 var(--s1);
+}
+
+.rds-consent-body {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg-2);
+  margin: 0;
+  max-width: 78ch;
+}
+
+.rds-consent-body a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
+.rds-consent-body a:hover { color: var(--brand-fg); }
+
+/* Equal weight, by requirement rather than by taste: a refusal that is harder
+   to reach than an acceptance is not freely given consent. Same size, same
+   shape, adjacent tab stops — only the fill differs, and Decline comes first
+   in the DOM so it is reached first. */
+.rds-consent-actions {
+  display: flex;
+  gap: var(--s2);
+  flex-shrink: 0;
+}
+
+.rds-consent-actions .rds-btn { white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .rds-consent-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s4);
+    padding: var(--s4);
+  }
+  /* Both buttons grow to equal width rather than the primary taking the row —
+     the equal-weight rule above has to survive the breakpoint. */
+  .rds-consent-actions .rds-btn { flex: 1; justify-content: center; }
+}

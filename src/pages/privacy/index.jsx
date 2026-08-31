@@ -45,7 +45,12 @@ const SECTIONS = [
   },
   {
     title: "Cookies and analytics",
-    body: "This site stores one item in your browser: your light or dark theme preference, kept locally so the site does not flash the wrong theme on your next visit. It is not a tracking identifier and it is never sent to us. If we later add analytics, this page will be updated before that happens, and it will say what is collected.",
+    body: [
+      "This site stores two items in your browser by default, both local to your device and never sent to us: your light or dark theme preference, so the site does not flash the wrong theme on your next visit, and your answer to the analytics question below, so we stop asking. Neither is a tracking identifier.",
+      "We use Google Analytics 4 to count visits, and it is switched off until you allow it. Nothing is measured before you answer, and declining costs you no functionality — every page behaves identically either way.",
+      "If you allow it, Google Analytics sets cookies and records the pages you view, the page that referred you, your approximate location, and your device and browser type. Your IP address is used to derive that approximate location and is then discarded rather than stored. No advertising, remarketing or cross-site tracking runs on this site, and those signals stay switched off even after you accept.",
+      "To change your answer, clear this site’s stored data in your browser and the question will be asked again on your next visit. You can also block the request outright with any content blocker; the site is built to work without it.",
+    ],
   },
   {
     title: "Other sites",
