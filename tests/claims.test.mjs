@@ -133,3 +133,9 @@ test("flags unnamed client and unsourced stat claims", () => {
 test("flags a [CONFIRM] placeholder that would render", () => {
   assert.equal(findForbiddenClaims("Licence no. [CONFIRM: THA number]").length, 1);
 });
+
+test("flags vague experience and client-volume claims", () => {
+  assert.equal(findForbiddenClaims("After building dozens of production AI agent systems").length, 1);
+  assert.equal(findForbiddenClaims("a proven playbook for enterprise clients").length, 2);
+  assert.equal(findForbiddenClaims("We have built three production systems").length, 0);
+});

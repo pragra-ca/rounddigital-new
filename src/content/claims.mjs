@@ -127,6 +127,11 @@ export const FORBIDDEN_CLAIMS = [
     reason: "Unsourced performance statistic. Add it to VERIFIED_FACTS with a source first.",
   },
   {
+    pattern:
+      /\b(?:dozens|hundreds|thousands|countless)\s+of\s+(?:[\w-]+\s+){0,3}(?:projects|systems|clients|customers|placements|deployments|migrations|engagements|companies|agents)\b|\bproven\s+(?:playbook|track\s+record|methodology|approach)\b|\benterprise\s+clients\b/gi,
+    reason: "Vague experience or client-volume claim. State the specific, verifiable work instead.",
+  },
+  {
     pattern: /\[CONFIRM\b/g,
     reason:
       "Unconfirmed placeholder would render. Put the value in site.config.mjs CONFIRM and gate it with confirmed().",

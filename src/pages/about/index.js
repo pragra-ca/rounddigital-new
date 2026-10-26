@@ -126,7 +126,7 @@ export default function About() {
 
       <Section className="rds-band">
         <Container>
-          <FigHead label="Our journey" title="Milestones of Execution" />
+          <FigHead label="Our journey" title="Milestones" />
           <Steps4 items={JOURNEY} />
         </Container>
       </Section>

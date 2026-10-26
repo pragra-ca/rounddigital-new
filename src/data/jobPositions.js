@@ -27,7 +27,7 @@ export const jobPositions = [
     salary: "$100,000 – $140,000 CAD",
     tagline: "Ship products that scale — from architecture to production.",
     description:
-      "Join our engineering team to build scalable, modern web applications for enterprise clients. You'll own features end-to-end using React, Node.js, and cloud-native tooling.",
+      "Join our engineering team to build scalable, modern web applications. You'll own features end-to-end using React, Node.js, and cloud-native tooling.",
     responsibilities: [
       "Design and develop scalable web applications across the full stack",
       "Lead technical discussions and architectural decisions",
@@ -57,7 +57,7 @@ export const jobPositions = [
     salary: "$110,000 – $150,000 USD",
     tagline: "Build intelligent systems that solve real business problems.",
     description:
-      "Design and deploy machine learning models and AI agent systems for enterprise clients — from data pipelines to production inference at scale.",
+      "Design and deploy machine learning models and AI agent systems — from data pipelines to production inference at scale.",
     responsibilities: [
       "Develop and deploy ML models and AI agent workflows",
       "Build data pipelines and feature engineering systems",
@@ -87,7 +87,7 @@ export const jobPositions = [
     salary: "$95,000 – $135,000 CAD",
     tagline: "Protect what matters — before attackers find the gaps.",
     description:
-      "Help enterprise clients strengthen their security posture through assessments, penetration testing, compliance guidance, and hands-on remediation. You'll work across industries where security isn't optional.",
+      "Help clients strengthen their security posture through assessments, penetration testing, compliance guidance, and hands-on remediation. You'll work across industries where security isn't optional.",
     responsibilities: [
       "Conduct security assessments, vulnerability scans, and penetration tests",
       "Evaluate client infrastructure, applications, and cloud environments",
@@ -123,7 +123,7 @@ export const jobPositions = [
     salary: "$120,000 – $160,000 CAD",
     tagline: "Design cloud foundations that scale without breaking the budget.",
     description:
-      "Architect and implement cloud-native solutions on AWS, Azure, or GCP for enterprise clients — from migration strategy to production-ready infrastructure.",
+      "Architect and implement cloud-native solutions on AWS, Azure, or GCP — from migration strategy to production-ready infrastructure.",
     responsibilities: [
       "Design scalable, secure cloud architectures for client workloads",
       "Lead cloud migration and modernization initiatives",

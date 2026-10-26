@@ -873,8 +873,6 @@ html[data-rds-theme="dark"] .rds-loop > li:nth-child(4) { --card: #452317; --car
 
 /* Warm ground — the cream canvas from the lifecycle reference. Values are
    warm-neutral, not tinted enough to shift the fg tokens' measured ratios. */
-.rds-warm { background: #f9f6ef; }
-html[data-rds-theme="dark"] .rds-warm { background: #17140f; }
 
 /* Past-performance cards */
 .rds-pp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
