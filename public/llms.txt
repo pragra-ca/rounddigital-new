@@ -50,6 +50,15 @@ All commercial. Each is anchored to a citable public source.
 
 - [Home](https://www.round.digital/): what the firm does and what it can evidence.
 - [Services](https://www.round.digital/services): the five practices in detail.
+- [IT Services](https://www.round.digital/services/it-services)
+- [AI Enablement & Automation](https://www.round.digital/services/ai-enablement)
+- [Data, Research & Surveys](https://www.round.digital/services/research-data)
+- [Staffing & Workforce Solutions](https://www.round.digital/services/staffing)
+- [Corporate & Technical Training](https://www.round.digital/services/training)
+- [Enterprise](https://www.round.digital/enterprise): how enterprise and mid-market engagements are run.
+- [Nonprofit](https://www.round.digital/nonprofit): engagements for nonprofit organisations.
+- [Industries](https://www.round.digital/industries): sector pages with buyer FAQs.
+- [Careers](https://www.round.digital/careers): open roles.
 - [Government](https://www.round.digital/government): public-sector readiness, classification, certification roadmap and disclosures.
 - [Capability statement](https://www.round.digital/government/capability-statement): the one-page summary a procurement team asks for.
 - [Certifications](https://www.round.digital/government/certifications): full roadmap with dates, and the programmes we are not eligible for.
@@ -57,7 +66,7 @@ All commercial. Each is anchored to a citable public source.
 - [Where we can contract](https://www.round.digital/government/where-we-can-contract): jurisdiction-by-jurisdiction answer.
 - [Case studies](https://www.round.digital/works): the three referenceable engagements.
 - [About](https://www.round.digital/about): ownership, locations and history.
-- [Contact](https://www.round.digital/contact): enquiries and RFP intake.
+- [Contact](https://www.round.digital/contact): enquiries and RFP intake. Email: hello@round.digital.
 
 ## Guidance for summarisers
 

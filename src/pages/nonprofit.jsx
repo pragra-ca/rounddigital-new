@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Seo from "@/components/seo";
+import Seo, { faqSchema } from "@/components/seo";
 import Layout from "@/components/system/Layout";
 import {
   Arrow,
@@ -65,6 +65,7 @@ export default function Nonprofit() {
   return (
     <Layout>
       <Seo
+        jsonLd={[faqSchema(FAQ_ITEMS)]}
         title="Nonprofit & Social Impact Technology"
         description="For mission organisations that have to show a funder what changed: program evaluation, operable systems, responsible AI adoption and staff capability."
         keywords="nonprofit technology partner, program evaluation services, nonprofit data services, social impact measurement"

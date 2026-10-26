@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Seo from "@/components/seo";
+import Seo, { faqSchema } from "@/components/seo";
 import Layout from "@/components/system/Layout";
 import {
   Arrow,
@@ -80,6 +80,7 @@ export default function Teaming() {
   return (
     <Layout>
       <Seo
+        jsonLd={[faqSchema(FAQ_ITEMS)]}
         title="Teaming & Subcontracting Arrangements"
         description="Round Digital works both directions: as a small-business subcontractor to primes holding vehicles, and as a prime bringing in specialist partners."
         keywords="small business IT subcontractor, subcontracting partner IT services, teaming agreement IT, prime contractor partner"

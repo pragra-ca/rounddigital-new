@@ -1,4 +1,4 @@
-import Seo from "@/components/seo";
+import Seo, { faqSchema } from "@/components/seo";
 import Layout from "@/components/system/Layout";
 import {
   Arrow,
@@ -76,6 +76,7 @@ export default function Enterprise() {
   return (
     <Layout>
       <Seo
+        jsonLd={[faqSchema(FAQ_ITEMS)]}
         title="Enterprise & Mid-Market Delivery"
         description="Technology, AI, data, staffing and training for enterprise and mid-market organisations — a named delivery lead, scoped increments, capability transfer."
         keywords="enterprise IT services, mid-market technology partner, enterprise AI adoption, managed delivery pods"

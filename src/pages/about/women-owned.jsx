@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Seo from "@/components/seo";
+import Seo, { faqSchema } from "@/components/seo";
 import Layout from "@/components/system/Layout";
 import {
   Arrow,
@@ -77,6 +77,7 @@ export default function WomenOwned() {
   return (
     <Layout>
       <Seo
+        jsonLd={[faqSchema(FAQ_ITEMS)]}
         title="Women-Owned Business — Ownership"
         description="Majority equity, senior operating control and signing authority held by women. Not yet certified — WBE Canada and WEConnect are on the roadmap with dates."
         keywords="women owned technology company, women owned IT services Canada, supplier diversity technology partner, WBE Canada, diverse supplier IT"

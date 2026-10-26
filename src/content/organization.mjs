@@ -1,4 +1,9 @@
 import { FACTS } from "./facts.mjs";
+import { NAP, confirmed } from "./site.config.mjs";
+
+// Stable node id so page-level schema (Article, JobPosting, Service) can point
+// at one Organization instead of restating a thinner copy of it.
+export const ORG_ID = `${NAP.url}/#organization`;
 
 const POSTAL = {
   Mississauga: {
@@ -26,16 +31,18 @@ export function buildOrganizationSchema({ baseUrl, description }) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: FACTS.legalName,
     url: baseUrl,
     logo: `${baseUrl}/favicon.svg`,
     description,
     address,
+    // Phone stays out until the owner confirms which number is canonical.
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+1-905-407-5009",
-      contactType: "Customer Service",
-      email: "info@rounddigital.co",
+      contactType: "sales",
+      email: NAP.email.sales,
+      ...(confirmed("phone") ? { telephone: confirmed("phone") } : {}),
       areaServed: ["CA", "US", "IN"],
       availableLanguage: "English",
     },

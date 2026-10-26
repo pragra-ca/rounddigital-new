@@ -1,6 +1,34 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { buildOrganizationSchema } from "@/content/organization.mjs";
+import { buildOrganizationSchema, ORG_ID } from "@/content/organization.mjs";
+
+// FAQPage from the same array the visible <Faq> renders, so the markup can
+// never claim an answer the page does not show.
+export function faqSchema(items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+// Reference to the site-wide Organization node, for publisher/hiringOrganization.
+export const ORG_REF = { "@id": ORG_ID, "@type": "Organization", name: "Round Digital" };
+
+// No SearchAction: the site has no search results page to point it at.
+const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.round.digital/#website",
+  url: "https://www.round.digital/",
+  name: "Round Digital",
+  inLanguage: "en",
+  publisher: { "@id": ORG_ID },
+};
 
 
 /* BreadcrumbList, derived from the URL path.
@@ -142,7 +170,7 @@ const Seo = ({
       <meta name="title" content={fullTitle} />
       <meta name="description" content={defaultDescription} />
       <meta name="keywords" content={keywordsData} />
-      <meta name="author" content="RoundDigital" />
+      <meta name="author" content="Round Digital" />
       <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
       <meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow"} />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -165,7 +193,7 @@ const Seo = ({
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={fullTitle} />
-      <meta property="og:site_name" content="RoundDigital" />
+      <meta property="og:site_name" content="Round Digital" />
       <meta property="og:locale" content="en_US" />
       
       {/* Article specific tags */}
@@ -190,13 +218,13 @@ const Seo = ({
           was the last colour in the codebase still pointing at the old brand. */}
       <meta name="theme-color" content="#c81e22" />
       <meta name="msapplication-TileColor" content="#c81e22" />
-      <meta name="application-name" content="RoundDigital" />
+      <meta name="application-name" content="Round Digital" />
       
       {/* Business/Organization Tags */}
       {/* Was info@rounddigital.co — a different domain from round.digital,
           which is the one used everywhere a human can read it. */}
       <meta name="contact" content="hello@round.digital" />
-      <meta name="copyright" content="RoundDigital" />
+      <meta name="copyright" content="Round Digital" />
 
       {/* Google Site Verification */}
       {/* <meta
@@ -213,6 +241,13 @@ const Seo = ({
           ),
         }}
       />
+
+      {cleanPath === "/" ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
+        />
+      ) : null}
 
       {/* BreadcrumbList, derived from the route. Emitted on every page except
           the homepage, where a one-item trail carries no information. */}

@@ -3,6 +3,7 @@
 # --- Classic search ---------------------------------------------------------
 User-agent: *
 Allow: /
+Disallow: /api/
 
 # --- Answer engines and AI crawlers -----------------------------------------
 # Listed explicitly rather than relying on the wildcard above: several of these

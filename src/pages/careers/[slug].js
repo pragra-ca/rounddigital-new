@@ -1,5 +1,23 @@
 import Link from "next/link";
-import Seo from "@/components/seo";
+import Seo, { ORG_REF } from "@/components/seo";
+
+const EMPLOYMENT_TYPE = { "Full-time": "FULL_TIME", "Part-time": "PART_TIME", Contract: "CONTRACTOR" };
+
+// Places named in the free-text location string. Google needs addressCountry;
+// an unmapped location falls back to the Mississauga office.
+const PLACES = [
+  [/mississauga/i, { addressLocality: "Mississauga", addressRegion: "ON", addressCountry: "CA" }],
+  [/dallas/i, { addressLocality: "Dallas", addressRegion: "TX", addressCountry: "US" }],
+  [/texas/i, { addressRegion: "TX", addressCountry: "US" }],
+  [/noida/i, { addressLocality: "Noida", addressRegion: "UP", addressCountry: "IN" }],
+];
+function placesFor(location) {
+  const hits = PLACES.filter(([re]) => re.test(location)).map(([, a]) => a);
+  return (hits.length ? hits : [PLACES[0][1]]).map((address) => ({
+    "@type": "Place",
+    address: { "@type": "PostalAddress", ...address },
+  }));
+}
 import Layout from "@/components/system/Layout";
 import {
   Arrow,
@@ -50,12 +68,16 @@ export default function JobPage({ job, others }) {
     "@type": "JobPosting",
     title: job.title,
     description: job.description || job.tagline,
-    employmentType: job.type,
-    hiringOrganization: { "@type": "Organization", name: "Round Digital" },
-    jobLocation: {
-      "@type": "Place",
-      address: { "@type": "PostalAddress", addressLocality: job.location },
-    },
+    employmentType: EMPLOYMENT_TYPE[job.type] || job.type,
+    hiringOrganization: ORG_REF,
+    jobLocation: placesFor(job.location),
+    ...(/remote/i.test(job.location)
+      ? {
+          jobLocationType: "TELECOMMUTE",
+          applicantLocationRequirements: [...new Set(placesFor(job.location).map((p) => p.address.addressCountry))]
+            .map((c) => ({ "@type": "Country", name: c })),
+        }
+      : {}),
   };
 
   return (

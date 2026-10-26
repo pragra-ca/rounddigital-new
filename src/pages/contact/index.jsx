@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import Seo from "@/components/seo";
+import Seo, { faqSchema } from "@/components/seo";
 import Layout from "@/components/system/Layout";
 import {
   Arrow,
@@ -64,19 +64,7 @@ const FAQ_ITEMS = [
   },
 ];
 
-/* FAQPage schema, derived from FAQ_ITEMS above rather than written out a second
-   time. Answer engines and rich results both read this, and Google requires the
-   marked-up Q&A to be visibly present on the page — deriving it is the only way
-   to guarantee that stays true when the copy changes. */
-const FAQ_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  })),
-};
+
 
 const ROUTES = [
   { t: "Solicitations & RFPs", href: "/rfp" },
@@ -187,7 +175,7 @@ export default function Contact() {
         title="Contact — Solicitations & Enquiries"
         description="Talk to Round Digital about IT, AI enablement, research, staffing or training. Solicitations and RFPs have their own intake route."
         keywords="contact Round Digital, IT services contact, technology partner enquiry"
-        jsonLd={[FAQ_SCHEMA]}
+        jsonLd={[faqSchema(FAQ_ITEMS)]}
       />
 
       <Section as="div" style={{ paddingBottom: 0 }}>

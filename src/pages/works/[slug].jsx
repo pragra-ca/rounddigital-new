@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Seo from "@/components/seo";
+import Seo, { ORG_REF } from "@/components/seo";
 import Layout from "@/components/system/Layout";
 import {
   Arrow,
@@ -21,8 +21,8 @@ export default function CaseStudy({ entry, fact, others }) {
     "@type": "Article",
     headline: `${entry.client} — case study`,
     description: entry.outcome,
-    author: { "@type": "Organization", name: "Round Digital" },
-    publisher: { "@type": "Organization", name: "Round Digital" },
+    author: ORG_REF,
+    publisher: ORG_REF,
   };
 
   return (

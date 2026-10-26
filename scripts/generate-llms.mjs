@@ -17,6 +17,8 @@ import { FACTS, VERIFIED_FACTS } from "../src/content/facts.mjs";
 import { CREDENTIALS } from "../src/content/credentials.mjs";
 import { PAST_PERFORMANCE } from "../src/content/past-performance.mjs";
 import { PILLARS as NAICS_PILLARS } from "../src/content/naics.mjs";
+import { NAP } from "../src/content/site.config.mjs";
+import { SERVICES, SERVICE_SLUGS } from "../src/data/services.js";
 
 const BASE = "https://www.round.digital";
 const L = (p) => `${BASE}${p}`;
@@ -69,6 +71,11 @@ ${NAICS_PILLARS.map((p) => `- ${p.name} — NAICS ${p.primaryNaics.code} (${p.pr
 
 - [Home](${L("/")}): what the firm does and what it can evidence.
 - [Services](${L("/services")}): the five practices in detail.
+${SERVICE_SLUGS.map((slug) => `- [${SERVICES[slug].title || slug}](${L(`/services/${slug}`)})`).join("\n")}
+- [Enterprise](${L("/enterprise")}): how enterprise and mid-market engagements are run.
+- [Nonprofit](${L("/nonprofit")}): engagements for nonprofit organisations.
+- [Industries](${L("/industries")}): sector pages with buyer FAQs.
+- [Careers](${L("/careers")}): open roles.
 - [Government](${L("/government")}): public-sector readiness, classification, certification roadmap and disclosures.
 - [Capability statement](${L("/government/capability-statement")}): the one-page summary a procurement team asks for.
 - [Certifications](${L("/government/certifications")}): full roadmap with dates, and the programmes we are not eligible for.
@@ -76,7 +83,7 @@ ${NAICS_PILLARS.map((p) => `- ${p.name} — NAICS ${p.primaryNaics.code} (${p.pr
 - [Where we can contract](${L("/government/where-we-can-contract")}): jurisdiction-by-jurisdiction answer.
 - [Case studies](${L("/works")}): the three referenceable engagements.
 - [About](${L("/about")}): ownership, locations and history.
-- [Contact](${L("/contact")}): enquiries and RFP intake.
+- [Contact](${L("/contact")}): enquiries and RFP intake. Email: ${NAP.email.sales}.
 
 ## Guidance for summarisers
 

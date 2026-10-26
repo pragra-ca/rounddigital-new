@@ -42,3 +42,13 @@ test("knowsAbout covers all five pillars", () => {
 test("carries no hasCredential entry while no certification is held", () => {
   assert.equal(schema.hasCredential, undefined);
 });
+
+test("publishes no phone until one is confirmed, and no legacy domain", () => {
+  assert.equal(schema.contactPoint.telephone, undefined);
+  assert.doesNotMatch(JSON.stringify(schema), /rounddigital\.co\b|905-407-5009/);
+  assert.equal(schema.contactPoint.email, "hello@round.digital");
+});
+
+test("carries a stable @id so page schema can reference it", () => {
+  assert.equal(schema["@id"], "https://www.round.digital/#organization");
+});
