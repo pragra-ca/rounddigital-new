@@ -174,7 +174,7 @@ export const SECURITY_POSTURE = [
   },
   {
     label: "Accessibility",
-    body: "We deliver to WCAG 2.2 AA and design to Section 508 and EN 301 549. This website is our own first piece of evidence for that claim.",
+    body: "We design to WCAG 2.2 AA, Section 508 and EN 301 549. This website is tested against WCAG 2.2 AA with automated accessibility checks.",
   },
   {
     label: "Personnel screening",

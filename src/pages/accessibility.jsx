@@ -246,7 +246,7 @@ export default function Accessibility() {
 
       <CtaBand
         title="Buying accessible digital services?"
-        body="Accessibility is a scored evaluation factor on most public-sector digital work. We deliver to WCAG 2.2 AA and can evidence how — starting with this site."
+        body="Accessibility is a scored evaluation factor on most public-sector digital work. We design to WCAG 2.2 AA and can show how, starting with this site."
         primary={{ label: "Talk to us", href: "/rfp" }}
         secondary={{ label: "IT services", href: "/services/it-services" }}
       />

@@ -349,7 +349,7 @@ export const RD_INDUSTRIES = [
     ],
     faqs: [
       { q: "Can we trust AI-drafted work product?", a: "Only with a professional reviewing it, which is exactly how we build it. Every output is traceable to its source with citations attached, so review means verification rather than trust. The agent does the first pass; the qualified person still signs it." },
-      { q: "How is client confidentiality handled?", a: "Matter-level access controls, private deployment where the engagement requires it, and full audit trails on every retrieval. Client data is not used to train shared models. That's a contractual commitment, not a configuration setting." },
+      { q: "How is client confidentiality handled?", a: "Matter-level access controls and private deployment where the engagement requires it. We will write into the contract that your data is not used to train shared models." },
       { q: "Can sourced professionals work under our supervision and standards?", a: "Yes. They work to your quality process, your templates and your review chain. The firm's standards are the firm's, not ours. We source and screen; you supervise." },
       { q: "Will this replace our junior staff?", a: "In practice it changes what juniors spend time on rather than removing them: less first-pass assembly, more of the work that develops professional judgement. Firms that use it to grow capacity generally get more from it than firms that use it to cut headcount." },
     ],
@@ -483,17 +483,17 @@ export const RD_INDUSTRIES = [
     name: "Public Sector",
     tag: "PUBLIC SECTOR",
     title: "Modern services, procurement-ready",
-    body: "Citizen-facing platforms, case management and records modernization built to accessibility and data-residency requirements, with cleared, compliant contract staff to deliver them.",
+    body: "Citizen-facing platforms, case management and records modernization built to accessibility and data-residency requirements, with screened contract staff to deliver them.",
     headline: "Public services fail citizens quietly, in queues, forms and waits nobody measures.",
     intro: [
       "Public sector delivery is judged by the citizen at the worst moment of their interaction: the form that has to be filled twice, the case that goes quiet for six weeks, the service that is only available to people who can visit during working hours. Those failures are rarely dramatic and almost never measured, which is exactly why they persist.",
-      "We modernize the systems underneath them, accessible by requirement rather than by afterthought, resident in the jurisdiction the legislation demands, and procurement-ready. Where delivery capacity is the constraint, we supply cleared, compliant contract staff who can work inside your existing frameworks.",
+      "We modernize the systems underneath them, accessible by requirement rather than by afterthought, resident in the jurisdiction the legislation demands, and procurement-ready. Where delivery capacity is the constraint, we supply screened contract staff who can work inside your existing frameworks.",
     ],
     challenges: [
       { t: "Legacy systems no one can safely change", d: "Records and case platforms decades old, holding data that legislation says cannot be lost." },
       { t: "Services that exclude the citizens who need them most", d: "Accessibility treated as a launch checklist rather than a design requirement." },
       { t: "Procurement timelines that outlast the need", d: "Programmes scoped for a problem that has moved by the time delivery begins." },
-      { t: "Cleared delivery staff who aren't available", d: "Specialist contract roles requiring clearances that take longer to obtain than the programme has." },
+      { t: "Specialist delivery staff who aren't available", d: "Specialist contract roles the programme cannot fill in the time it has." },
     ],
     technology: {
       heading: "What we build for public sector bodies",
@@ -511,7 +511,7 @@ export const RD_INDUSTRIES = [
       heading: "Who we source for public sector bodies",
       body: "Contract and programme staff screened against clearance and compliance requirements, available through the frameworks you already procure under.",
       roles: [
-        "Cleared software engineers, architects and DevOps specialists",
+        "Software engineers, architects and DevOps specialists, screened for right-to-work",
         "Business analysts, service designers and delivery managers",
         "Data analysts and reporting specialists",
         "Case workers and administrative staff",
@@ -522,19 +522,19 @@ export const RD_INDUSTRIES = [
     outcomes: [
       { t: "Services citizens can actually use", d: "Accessibility designed in from the first decision rather than remediated before launch." },
       { t: "Modernization without risking the record", d: "Incremental migration with the legacy system authoritative until the new one has earned trust." },
-      { t: "Delivery capacity inside your frameworks", d: "Cleared, compliant contract staff procured the way you're required to procure them." },
+      { t: "Delivery capacity inside your frameworks", d: "Screened contract staff procured the way you're required to procure them." },
     ],
     faqs: [
-      { q: "Do you meet accessibility requirements?", a: "We build to WCAG 2.2 AA as a design requirement, not a remediation task before launch. Accessibility is tested continuously through delivery, because retrofitting it is both more expensive and worse for the people it's meant to serve." },
+      { q: "Do you meet accessibility requirements?", a: "We design to WCAG 2.2 AA from the start, not as a remediation task before launch, because retrofitting it is both more expensive and worse for the people it's meant to serve." },
       { q: "Can you keep our data in our jurisdiction?", a: "Yes. We deploy into your jurisdiction: your tenancy, your cloud region, or on-premise where legislation requires it. Residency constraints shape the architecture from the first decision rather than being handled at the end." },
       { q: "Do your staff hold security clearances?", a: "We screen against the clearance level a role requires and won't present someone whose clearance pathway we haven't verified. Clearance timelines are set by the granting authority, not by us. We plan around them honestly rather than promising dates we don't control." },
-      { q: "How do you fit public procurement processes?", a: "We deliver in increments that map to how frameworks actually fund and review work, with fixed-price discovery to de-risk the scoping decision before a larger commitment. Full IP transfer is standard: nothing we build leaves you locked to us." },
+      { q: "How do you fit public procurement processes?", a: "We deliver in increments that map to how frameworks actually fund and review work, with fixed-price discovery to de-risk the scoping decision before a larger commitment. IP ownership is set out in the contract, and we can transfer it in full so nothing we build leaves you locked to us." },
     ],
     related: ["digital-transformation", "cybersecurity", "custom-software", "global-talent"],
     seo: {
       title: "Public Sector Digital Services",
-      description: "Accessible citizen platforms, case management and records modernization with data residency and WCAG 2.2 AA compliance, plus cleared, compliant contract staff.",
-      keywords: "public sector digital transformation, government software development, citizen service platform, WCAG 2.2 AA accessibility, case management modernization, data residency, cleared contract staffing",
+      description: "Accessible citizen platforms, case management and records modernization with data residency, designed to WCAG 2.2 AA, plus screened contract staff.",
+      keywords: "public sector digital transformation, government software development, citizen service platform, WCAG 2.2 AA accessibility, case management modernization, data residency, public sector contract staffing",
     },
   },
   {
@@ -585,7 +585,7 @@ export const RD_INDUSTRIES = [
     ],
     faqs: [
       { q: "Can you source at the volume a seasonal peak needs?", a: "Yes. High-volume sourcing is a core part of the practice, and we plan against your calendar rather than reacting to it. Where the local market can't supply the numbers, we run international pipelines with visa and relocation handled. Those pathways have real lead times, so the earlier the brief, the better the outcome." },
-      { q: "Do you verify right-to-work for hospitality staff?", a: "Yes, on every placement, before presentation. For international candidates the visa pathway is confirmed before you ever see the profile. We won't hand you a compliance problem dressed as a candidate." },
+      { q: "Do you verify right-to-work for hospitality staff?", a: "Yes, before a candidate is presented. For international candidates the visa pathway is confirmed first." },
       { q: "Will revenue management work for a small operation?", a: "Often, but not always: it depends on whether you have enough demand signal for a model to learn from. We'd rather tell you your booking volume doesn't support it than sell you a system that guesses. For smaller operators the bigger win is usually back-office automation." },
       { q: "Can you integrate with our PMS and booking channels?", a: "Yes. We work with the major PMS platforms, OTAs and channel managers, and integration scope is established in discovery rather than discovered mid-build." },
     ],

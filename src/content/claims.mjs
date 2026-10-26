@@ -128,7 +128,7 @@ export const FORBIDDEN_CLAIMS = [
   },
   {
     pattern:
-      /\b(?:dozens|hundreds|thousands|countless)\s+of\s+(?:[\w-]+\s+){0,3}(?:projects|systems|clients|customers|placements|deployments|migrations|engagements|companies|agents)\b|\bproven\s+(?:playbook|track\s+record|methodology|approach)\b|\benterprise\s+clients\b/gi,
+      /\b(?:dozens|hundreds|thousands|countless)\s+of\s+(?:[\w-]+\s+){0,3}(?:projects|systems|clients|customers|placements|deployments|migrations|engagements|companies|agents)\b|\bproven\s+(?:playbook|track\s+record|methodology|approach)\b|\benterprise\s+clients\b|\bcleared,?\s+(?:[\w-]+\s+){0,2}(?:staff|engineers|developers|personnel|specialists|contractors)\b/gi,
     reason: "Vague experience or client-volume claim. State the specific, verifiable work instead.",
   },
   {

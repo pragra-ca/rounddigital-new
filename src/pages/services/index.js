@@ -14,7 +14,7 @@ import { STOCK } from "@/data/stock";
    (node 3:878). The five practices alternate text/image sides down the page,
    which is what MediaSplit's `flip` is for.
 
-   Copy corrected against the registries: the Figma described cleared personnel,
+   Copy corrected against the registries: the Figma described security-cleared people,
    air-gapped sovereign intelligence models, GovCloud and FedRAMP enclaves, a
    15-day placement guarantee and a retention-rate SLA. None of that is
    evidenced. Capability is described here as capability; nothing is presented
@@ -111,7 +111,7 @@ const ENGAGEMENT = [
   },
   {
     title: "Technical Staff Augmentation",
-    body: "Cleared expert developers provisioned on contract branches for integration into existing prime operations.",
+    body: "Screened developers placed on contract to work inside existing prime operations.",
   },
 ];
 

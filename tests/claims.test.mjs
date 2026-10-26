@@ -140,3 +140,9 @@ test("flags vague experience and client-volume claims", () => {
   assert.equal(findForbiddenClaims("SOC 2 aligned, ISO 27001 aware, HIPAA-safe").length, 3);
   assert.equal(findForbiddenClaims("We have built three production systems").length, 0);
 });
+
+test("flags security-cleared staff claims while no clearance is held", () => {
+  assert.equal(findForbiddenClaims("we supply cleared, compliant contract staff").length, 1);
+  assert.equal(findForbiddenClaims("Cleared software engineers").length, 1);
+  assert.equal(findForbiddenClaims("right-to-work cleared before the gate").length, 0);
+});
