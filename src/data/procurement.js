@@ -2,15 +2,15 @@
 //
 // RULE: `value: null, pending: true` renders as "Pending confirmation" with a
 // visible internal-completion marker. It never renders as a number. Nothing in
-// this file may be filled in from memory or inference — a UEI, CAGE or business
+// this file may be filled in from memory or inference: a UEI, CAGE or business
 // number that turns out to be wrong is a misrepresentation in a bid, which is a
 // materially worse failure than an obviously blank field.
 //
 // status values used across this module:
-//   "active"   — held now, evidence on file
-//   "pending"  — filed / in progress
-//   "planned"  — committed on the roadmap, not started
-//   "not-held" — explicitly not held, and stated so on purpose
+//   "active": held now, evidence on file
+//   "pending": filed / in progress
+//   "planned": committed on the roadmap, not started
+//   "not-held": explicitly not held, and stated so on purpose
 
 export const IDENTIFIERS = [
   {
@@ -28,8 +28,8 @@ export const IDENTIFIERS = [
   { label: "UEI (SAM.gov)", value: null, pending: true, note: "Assigned to the filed SAM.gov registration; published here once confirmed against the source record, and supplied on request in the meantime." },
   { label: "CAGE / NCAGE code", value: null, pending: true, note: "Assigned to the filed SAM.gov registration; published here once confirmed against the source record, and supplied on request in the meantime." },
   { label: "Canada Procurement Business Number", value: null, pending: true, note: "Required before bidding federally in Canada." },
-  { label: "US entity registration", value: null, pending: true, note: "Wyoming incorporation — confirm entity name and number." },
-  { label: "Canadian entity registration", value: null, pending: true, note: "Federal incorporation — confirm entity name and number." },
+  { label: "US entity registration", value: null, pending: true, note: "Wyoming incorporation. Confirm entity name and number." },
+  { label: "Canadian entity registration", value: null, pending: true, note: "Federal incorporation. Confirm entity name and number." },
   { label: "Indian entity registration", value: null, pending: true, note: "Confirm entity name and CIN." },
   { label: "Year established", value: "2017", pending: false, note: "Corroborated by Forbes and Crunchbase." },
 ];
@@ -39,8 +39,8 @@ export const SIZE_STATUS = {
   body:
     "Round Digital is below the applicable SBA receipts-based size standard in each of its five primary codes. Small-business set-asides are by far the largest set-aside category in US federal procurement, and they carry no ownership-citizenship test.",
   notEligible: [
-    "WOSB — Woman-Owned Small Business",
-    "EDWOSB — Economically Disadvantaged WOSB",
+    "WOSB (Woman-Owned Small Business)",
+    "EDWOSB (Economically Disadvantaged WOSB)",
     "8(a) Business Development",
     "SDB self-certification",
     "HUBZone",
@@ -53,7 +53,7 @@ export const REGISTRATIONS = [
   {
     id: "sam",
     name: "SAM.gov",
-    jurisdiction: "United States — federal",
+    jurisdiction: "United States, federal",
     status: "active",
     // An active SAM registration necessarily HAS a UEI and a CAGE, so listing
     // this "active" while both identifiers render "Pending confirmation" was a
@@ -66,7 +66,7 @@ export const REGISTRATIONS = [
   {
     id: "dsbs",
     name: "SBA Dynamic Small Business Search",
-    jurisdiction: "United States — federal",
+    jurisdiction: "United States, federal",
     status: "pending",
     detail:
       "The profile US contracting officers actually search when building a small-business source list. Free, and under-completed by most suppliers.",
@@ -74,7 +74,7 @@ export const REGISTRATIONS = [
   {
     id: "canadabuys",
     name: "CanadaBuys supplier registration",
-    jurisdiction: "Canada — federal",
+    jurisdiction: "Canada, federal",
     status: "planned",
     detail:
       "Supplier registration plus a Procurement Business Number. Prerequisite to every federal opportunity in Canada.",
@@ -82,7 +82,7 @@ export const REGISTRATIONS = [
   {
     id: "sprs",
     name: "NIST SP 800-171 self-assessment (SPRS)",
-    jurisdiction: "United States — federal",
+    jurisdiction: "United States, federal",
     status: "planned",
     detail:
       "Self-assessment score posted to the Supplier Performance Risk System. Free, and a precondition for work touching controlled unclassified information.",
@@ -90,7 +90,7 @@ export const REGISTRATIONS = [
   {
     id: "osme",
     name: "OSME engagement",
-    jurisdiction: "Canada — federal",
+    jurisdiction: "Canada, federal",
     status: "planned",
     detail:
       "Office of Small and Medium Enterprises runs free bidding support for SMEs. No cost, and a direct line into how federal buyers evaluate.",
@@ -102,7 +102,7 @@ export const VEHICLES = [
     id: "tbips",
     name: "TBIPS",
     owner: "Public Services and Procurement Canada",
-    jurisdiction: "Canada — federal",
+    jurisdiction: "Canada, federal",
     status: "planned",
     detail:
       "Task-Based Informatics Professional Services. The primary federal supply arrangement for IT services in Canada and genuinely achievable at our size.",
@@ -112,7 +112,7 @@ export const VEHICLES = [
     id: "proservices",
     name: "ProServices",
     owner: "Public Services and Procurement Canada",
-    jurisdiction: "Canada — federal",
+    jurisdiction: "Canada, federal",
     status: "planned",
     detail:
       "Supply arrangement for professional services requirements under the stated threshold. A lower barrier than TBIPS and a sensible first vehicle.",
@@ -122,7 +122,7 @@ export const VEHICLES = [
     id: "sbips",
     name: "SBIPS",
     owner: "Public Services and Procurement Canada",
-    jurisdiction: "Canada — federal",
+    jurisdiction: "Canada, federal",
     status: "planned",
     detail: "Solutions-Based Informatics Professional Services, for outcome-scoped solution delivery.",
     route: "Direct application as a supplier",
@@ -131,7 +131,7 @@ export const VEHICLES = [
     id: "gsa-mas",
     name: "GSA Multiple Award Schedule",
     owner: "US General Services Administration",
-    jurisdiction: "United States — federal",
+    jurisdiction: "United States, federal",
     status: "planned",
     detail:
       "SINs 54151S, 541910 and 611430. Requires two years in business, financials and past performance. The single largest US federal unlock, and a Year-2-to-3 objective rather than a near-term one.",
@@ -141,7 +141,7 @@ export const VEHICLES = [
     id: "state-term",
     name: "State term contracts",
     owner: "Texas DIR · Virginia VITA · NASPO ValuePoint",
-    jurisdiction: "United States — state & local",
+    jurisdiction: "United States, state & local",
     status: "planned",
     detail:
       "A fraction of the federal barrier with real spend behind them. Pursued in parallel with GSA rather than after it.",
@@ -155,7 +155,7 @@ export const VEHICLES = [
     status: "active",
     detail:
       "Available today. We deliver work packages under a prime's contract, which reaches vehicles we do not hold ourselves and is how a supplier of our size builds a federal past-performance record.",
-    route: "Available now — see teaming",
+    route: "Available now, see teaming",
   },
 ];
 
@@ -191,7 +191,7 @@ export const SECURITY_POSTURE = [
 //
 // RULE: a market we cannot serve gets an entry that says so. Omitting it would
 // let a reader assume coverage, which is the same misrepresentation as claiming
-// it outright — and a foreign buyer discovering the gap mid-evaluation costs
+// it outright, and a foreign buyer discovering the gap mid-evaluation costs
 // more than never being shortlisted.
 //
 // `tier` maps onto the existing status states so <Status> renders it unchanged:
@@ -207,38 +207,38 @@ export const JURISDICTIONS = [
     name: "United States",
     scope: "Federal · state · municipal",
     tier: "direct",
-    verdict: "Yes — directly, today.",
-    why: "SAM.gov registration active, and a small business under every NAICS code we operate in — the largest set-aside category in US federal procurement, and the one that carries no citizenship test.",
+    verdict: "Yes, directly, today.",
+    why: "SAM.gov registration active, and a small business under every NAICS code we operate in, the largest set-aside category in US federal procurement, and the one that carries no citizenship test.",
     summary:
       "Our most complete procurement position. The federal registration is live and the size status is favourable, but two identifiers are still being confirmed against the source record before we print them anywhere.",
     entity: "Wyoming incorporation. Entity name and number pending written confirmation.",
     registrations:
-      "SAM.gov registration active. UEI and CAGE will be published once confirmed against SAM.gov — supplied on request in the meantime.",
+      "SAM.gov registration active. UEI and CAGE will be published once confirmed against SAM.gov, supplied on request in the meantime.",
     delivery:
       "Delivered from Mississauga, Ontario and Noida, Uttar Pradesh. Cheyenne, Wyoming is a registered address, not a place of business, and we do not present it as one.",
     residency: "US-region cloud on request. [CONFIRM: named regions and provider]",
     currency: "USD",
     hours: "07:00–19:00 Eastern from Ontario, extended overnight from Noida.",
-    gap: "We hold no ISO, SOC 2 or CMMI certification. We are not eligible for WOSB, EDWOSB, 8(a), SDB self-certification or HUBZone — each requires 51% ownership by United States citizens, and our ownership does not meet that test. We will never imply otherwise.",
-    next: "Pursuing small-business set-asides — the largest set-aside category, and the one with no citizenship test.",
+    gap: "We hold no ISO, SOC 2 or CMMI certification. We are not eligible for WOSB, EDWOSB, 8(a), SDB self-certification or HUBZone: each requires 51% ownership by United States citizens, and our ownership does not meet that test. We will never imply otherwise.",
+    next: "Pursuing small-business set-asides, the largest set-aside category, and the one with no citizenship test.",
   },
   {
     id: "ca",
     name: "Canada",
     scope: "Federal · provincial · municipal",
     tier: "direct",
-    verdict: "Yes — commercial and provincial. Not federal yet.",
+    verdict: "Yes, commercial and provincial. Not federal yet.",
     why: "Home market and primary delivery centre since 2017. Federal bidding waits on the Procurement Business Number, and until it is issued we do not call ourselves federally bid-ready.",
     summary:
       "Our home market and primary delivery centre. Commercial, provincial and municipal work can be contracted now; federal bidding waits on a single registration.",
     entity: "Federal incorporation. Entity name and number pending written confirmation.",
     registrations:
       "Procurement Business Number pending. It is required before bidding federally in Canada, and until it is issued we do not describe ourselves as federally bid-ready here.",
-    delivery: "Mississauga, Ontario — primary delivery centre. Trading since 2017 as Pragra LLC.",
+    delivery: "Mississauga, Ontario: primary delivery centre. Trading since 2017 as Pragra LLC.",
     residency: "Canadian-region cloud, Ontario. [CONFIRM: named regions and provider]",
     currency: "CAD",
     hours: "Full business day, Eastern Time.",
-    gap: "We are women-owned and operated, but we hold no supplier-diversity certification — not WBE Canada, not WEConnect, not WBENC. A buyer with a certified-diverse-spend target cannot count us toward it today.",
+    gap: "We are women-owned and operated, but we hold no supplier-diversity certification: not WBE Canada, not WEConnect, not WBENC. A buyer with a certified-diverse-spend target cannot count us toward it today.",
     next: "WBE Canada sits on the published roadmap with eligibility, effort, timeline, indicative cost and dependencies.",
   },
   {
@@ -246,14 +246,14 @@ export const JURISDICTIONS = [
     name: "India",
     scope: "Commercial delivery",
     tier: "direct",
-    verdict: "Yes — commercial work only.",
+    verdict: "Yes, commercial work only.",
     why: "A delivery centre and technical training site, and the reason North American clients get extended-hours coverage. We hold no Indian public-procurement registration.",
     summary:
       "Our second delivery centre, our technical training site, and the reason North American clients get extended-hours coverage.",
     entity: "Indian entity. Name and CIN pending written confirmation.",
     registrations:
       "Commercial engagement only. We hold no Indian public-procurement registration and do not bid Indian government work.",
-    delivery: "Noida, Uttar Pradesh — delivery centre and technical training site.",
+    delivery: "Noida, Uttar Pradesh: delivery centre and technical training site.",
     residency: "India-region cloud where a client requires local residency. [CONFIRM: named regions]",
     currency: "INR, or USD where the contracting party prefers it",
     hours: "IST business day, overlapping the North American evening.",
@@ -265,7 +265,7 @@ export const JURISDICTIONS = [
     name: "United Kingdom",
     scope: "Through a teaming partner",
     tier: "partner",
-    verdict: "Not directly yet — with a partner, today.",
+    verdict: "Not directly yet, with a partner, today.",
     why: "Delivery runs through a named teaming partner while our UK incorporation is in progress. Until it completes we are not the contracting party on public work.",
     summary:
       "We can deliver into the United Kingdom. We cannot hold the contract. Any UK public engagement runs through a named prime who can.",
@@ -283,10 +283,10 @@ export const JURISDICTIONS = [
     name: "European Union",
     scope: "Through a teaming partner",
     tier: "partner",
-    verdict: "Not directly yet — with a partner, today.",
+    verdict: "Not directly yet, with a partner, today.",
     why: "EU incorporation is in progress. Until it completes, a named partner holds the contract and data-processing terms flow down from them.",
     summary:
-      "Same posture as the United Kingdom — delivery yes, direct contracting no. Data protection is the live question here, and we answer it in writing rather than in a reassurance.",
+      "Same posture as the United Kingdom: delivery yes, direct contracting no. Data protection is the live question here, and we answer it in writing rather than in a reassurance.",
     entity: "EU incorporation in progress. No Article 27 representative appointed yet.",
     registrations: "None. Not on TED and not on any national portal.",
     delivery: "Remote, with data-handling terms flowed down from the prime.",
@@ -302,14 +302,14 @@ export const JURISDICTIONS = [
     name: "Australia & New Zealand",
     scope: "Through a teaming partner",
     tier: "partner",
-    verdict: "Not directly yet — with a partner, today.",
+    verdict: "Not directly yet, with a partner, today.",
     why: "Incorporation is in progress. Until it completes, work is delivered with a named local partner who holds the contract.",
     summary:
       "Partner-led today, with incorporation in progress. We are not on any panel, so a buyer needing a direct local supplier should contract our partner.",
     entity: "Incorporation in progress. A named partner is the contracting party until it completes.",
     registrations: "None yet. Not on AusTender, not on GETS, no panel arrangement.",
     delivery:
-      "Noida overlaps the Australian and New Zealand business day — the only reason this is a future market rather than a closed one.",
+      "Noida overlaps the Australian and New Zealand business day, the only reason this is a future market rather than a closed one.",
     residency: "Not established.",
     currency: "Not established.",
     hours: "IST overlaps AEST and NZST comfortably.",
@@ -321,7 +321,7 @@ export const JURISDICTIONS = [
     name: "South America",
     scope: "Through a teaming partner",
     tier: "partner",
-    verdict: "Not directly yet — with a partner, today.",
+    verdict: "Not directly yet, with a partner, today.",
     why: "Incorporation is in progress. Until it completes, a named local partner is the contracting party and we deliver as the named technical team.",
     summary:
       "Partner-led today, with incorporation in progress. Time zones overlap our Ontario centre almost fully, which is what makes this a real market rather than an aspirational one.",
@@ -340,7 +340,7 @@ export const JURISDICTIONS = [
     name: "Gulf states",
     scope: "Through a teaming partner",
     tier: "partner",
-    verdict: "Not directly — with a local partner, yes.",
+    verdict: "Not directly, with a local partner, yes.",
     why: "No registration, and in-country-value scoring would place us near the bottom of any evaluation.",
     summary:
       "Partner-led. Local-content and in-country-value rules in these markets make a partner-led route the only realistic one.",

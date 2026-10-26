@@ -132,6 +132,11 @@ export const FORBIDDEN_CLAIMS = [
     reason: "Vague experience or client-volume claim. State the specific, verifiable work instead.",
   },
   {
+    pattern:
+      /\b(?:SOC\s?2|ISO\s?\d{4,5}(?::\d{4})?)\s+(?:aligned|aware|ready)\b|\bHIPAA[\s-](?:safe|compliant)\b/gi,
+    reason: "Compliance-adjacent claim with no audit on file. Describe the control, not the standard.",
+  },
+  {
     pattern: /\[CONFIRM\b/g,
     reason:
       "Unconfirmed placeholder would render. Put the value in site.config.mjs CONFIRM and gate it with confirmed().",

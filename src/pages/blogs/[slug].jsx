@@ -118,6 +118,7 @@ export default function BlogPost({ post, related }) {
         description={`${post.excerpt}${post.tags?.length ? ` Covering ${post.tags.slice(0, 3).join(", ")}.` : ""}`.slice(0, 158)}
         keywords={post.tags?.join(", ")}
         ogType="article"
+        noindex
         articlePublishedTime={published || undefined}
         breadcrumbLabel={post.title}
         jsonLd={[schema]}

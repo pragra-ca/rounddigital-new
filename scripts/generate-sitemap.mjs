@@ -66,7 +66,7 @@ export function buildSitemap(routes, base = BASE, lastmod = new Date().toISOStri
 // Only write when invoked directly, so importing for tests has no side effect.
 if (process.argv[1] && process.argv[1].endsWith("generate-sitemap.mjs")) {
   const { RD_INDUSTRIES } = await import("../src/data/rdIndustries.js");
-  const { blogs } = await import("../src/data/blogs.js");
+
   const { jobPositions } = await import("../src/data/jobPositions.js");
   const { SERVICE_SLUGS } = await import("../src/data/services.js");
   // Case studies come from the verified past-performance record, which is the
@@ -78,7 +78,8 @@ if (process.argv[1] && process.argv[1].endsWith("generate-sitemap.mjs")) {
     ...collectRoutes().filter((r) => !REDIRECTED.has(r)),
     ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
     ...RD_INDUSTRIES.map((i) => `/industries/${i.slug}`),
-    ...blogs.map((b) => `/blogs/${b.slug}`),
+    // Archive posts are generic AI writing off the staffing positioning: kept live
+    // (no broken links) but noindexed and left out of the sitemap.
     ...PAST_PERFORMANCE.map((p) => `/works/${p.id}`),
     ...jobPositions.map((j) => `/careers/${j.slug}`),
   ].sort();

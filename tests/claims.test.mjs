@@ -137,5 +137,6 @@ test("flags a [CONFIRM] placeholder that would render", () => {
 test("flags vague experience and client-volume claims", () => {
   assert.equal(findForbiddenClaims("After building dozens of production AI agent systems").length, 1);
   assert.equal(findForbiddenClaims("a proven playbook for enterprise clients").length, 2);
+  assert.equal(findForbiddenClaims("SOC 2 aligned, ISO 27001 aware, HIPAA-safe").length, 3);
   assert.equal(findForbiddenClaims("We have built three production systems").length, 0);
 });
