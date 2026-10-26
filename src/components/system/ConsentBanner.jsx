@@ -10,17 +10,18 @@ import { GA_ENABLED, readConsent, updateConsent, writeConsent } from "@/lib/gtag
    greyed-out text link. Both are the same size, the same shape and one tab
    stop apart.
 
-   Deliberately NOT a modal. The readers this site is built for — procurement
-   evaluators working through a capability statement — should not have to
+   Deliberately NOT a modal. The readers this site is built for (procurement
+   evaluators working through a capability statement) should not have to
    dismiss an overlay to read a page, and a focus trap on arrival is hostile to
    screen-reader and keyboard users. Declining is fully functional, so nothing
    is withheld behind the choice. */
 export default function ConsentBanner() {
-  // `null` means "not yet determined on the client". The banner renders nothing
+  // `undefined` means "not yet read on the client"; `null` is readConsent()'s
+  // "undecided", which is the only state that shows the banner. It renders nothing
   // during SSR and the first paint because the server cannot know what is in
   // this reader's localStorage; guessing would produce a hydration mismatch and
   // a visible flash of a banner that should never have shown.
-  const [decided, setDecided] = useState(null);
+  const [decided, setDecided] = useState(undefined);
 
   useEffect(() => {
     setDecided(readConsent());
@@ -32,7 +33,7 @@ export default function ConsentBanner() {
     setDecided(value);
   }, []);
 
-  // Nothing to consent to when no tag is running — on a dev server, or if the
+  // Nothing to consent to when no tag is running: on a dev server, or if the
   // measurement ID is ever removed. Asking anyway would be a prompt that
   // collects an answer about software the reader is not being measured by.
   if (!GA_ENABLED) return null;
