@@ -104,6 +104,33 @@ export const FORBIDDEN_CLAIMS = [
     reason:
       "A bare certification name as a standalone string literal reads as a claim (e.g. an SEO keyword array). Certification names belong only in claims.mjs and credentials.mjs.",
   },
+  // --- Beyond certifications: prices, clients, stats, placeholders. ---
+  // These are assertion-form rules (no `bareName`), so disclaimer context
+  // never excuses them; only a question does.
+  {
+    // Job salaries ("$100,000 – $140,000 CAD") are pay transparency, not
+    // prices, so only price framing is matched: "from $", "$X/hr", "% of
+    // first-year base".
+    pattern:
+      /\b(?:from|starting\s+at|as\s+low\s+as|only)\s+(?:USD|CAD|US\$|C\$|\$)\s?\d|(?:USD|CAD|US\$|C\$|\$)\s?\d[\d,.]*(?:\s*[–-]\s*\d[\d,.]*)?\s*(?:\/|per\s+)(?:hr|hour|month|mo|seat|user)\b|\b\d{1,2}(?:\.\d+)?\s?%\s+(?:of\s+)?(?:the\s+)?(?:first[\s-]year|annual)\s+(?:base|salary)/gi,
+    reason: "Prices and fees are never published. Use a 'Request a quote' CTA.",
+  },
+  {
+    pattern:
+      /\bFortune\s*(?:100|500|1000)\b|\btrusted\s+by\b|\b(?:clients|customers)\s+(?:include|like)\b|\ba\s+(?:leading|top|major|global)\s+(?:bank|retailer|insurer|telco|hospital|airline|manufacturer)\b/gi,
+    reason:
+      "Unnamed or unverified client claim. Only clients in facts.mjs with written permission may be named.",
+  },
+  {
+    pattern:
+      /\b\d+(?:\.\d+)?\s?%\s*\+?\s*(?:retention|fill\s+rate|placement\s+rate|faster|cheaper|savings|reduction|satisfaction|success\s+rate|on[\s-]time)|\b\d+(?:\.\d+)?x\s+(?:faster|more|better|cheaper)\b|\b\d[\d,]*\+?\s+(?:placements|candidates\s+placed|hires\s+made|consultants\s+deployed)\b/gi,
+    reason: "Unsourced performance statistic. Add it to VERIFIED_FACTS with a source first.",
+  },
+  {
+    pattern: /\[CONFIRM\b/g,
+    reason:
+      "Unconfirmed placeholder would render. Put the value in site.config.mjs CONFIRM and gate it with confirmed().",
+  },
 ];
 
 // Disclaimer context. Applies ONLY to bare-name rules (`bareName: true`).

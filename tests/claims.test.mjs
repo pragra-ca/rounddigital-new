@@ -113,3 +113,23 @@ test("regression: allow-cases from spec §2/§8 remain unflagged", () => {
   assert.equal(findForbiddenClaims("Round Digital is women-owned and led.").length, 0);
   assert.equal(findForbiddenClaims("controls mapped to SOC 2 criteria").length, 0);
 });
+
+test("flags published prices but allows job salary ranges", () => {
+  assert.equal(findForbiddenClaims("Contract staffing from $45/hr.").length, 1);
+  assert.equal(findForbiddenClaims("Starting at $2,000 per month").length, 1);
+  assert.equal(findForbiddenClaims("Fee: 18% of first-year base salary").length, 1);
+  assert.equal(findForbiddenClaims('salary: "$100,000 – $140,000 CAD"').length, 0);
+});
+
+test("flags unnamed client and unsourced stat claims", () => {
+  assert.equal(findForbiddenClaims("Trusted by Fortune 500 teams").length, 2);
+  assert.equal(findForbiddenClaims("We placed engineers at a leading bank.").length, 1);
+  assert.equal(findForbiddenClaims("98% retention across placements").length, 1);
+  assert.equal(findForbiddenClaims("3x faster hiring").length, 1);
+  assert.equal(findForbiddenClaims("500+ placements").length, 1);
+  assert.equal(findForbiddenClaims("requiring 51% US-citizen ownership").length, 0);
+});
+
+test("flags a [CONFIRM] placeholder that would render", () => {
+  assert.equal(findForbiddenClaims("Licence no. [CONFIRM: THA number]").length, 1);
+});

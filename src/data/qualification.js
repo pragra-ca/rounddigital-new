@@ -46,7 +46,7 @@ export const DUE_DILIGENCE = [
     title: "Security posture and controls",
     status: "drafted",
     answer:
-      "No independent audit is held, and we will not imply one. What we can publish is the control set actually in force — access management, encryption in transit and at rest, endpoint posture, logging and retention, and how a client environment is separated from ours. [CONFIRM: control inventory and named owner]",
+      "No independent audit is held, and we will not imply one. What we can publish is the control set actually in force — access management, encryption in transit and at rest, endpoint posture, logging and retention, and how a client environment is separated from ours.", // TODO CONFIRM: control inventory and named owner
     action:
       "Interim: publish the control set as a self-assessment, labelled unaudited, with the roadmap linked beside it.",
   },
@@ -73,7 +73,7 @@ export const DUE_DILIGENCE = [
     title: "Capacity, key personnel and surge",
     status: "drafted",
     answer:
-      "Twenty-plus people across two delivery centres. What a solicitation actually scores is named key personnel with role, tenure and screening status, the bench depth behind each role, and how we surge. [CONFIRM: key personnel list and CV pack]",
+      "Twenty-plus people across two delivery centres. What a solicitation actually scores is named key personnel with role, tenure and screening status, the bench depth behind each role, and how we surge.", // TODO CONFIRM: key personnel list and CV pack
     action: "Required. Most solicitations score key-personnel CVs directly.",
   },
   {
@@ -90,7 +90,7 @@ export const DUE_DILIGENCE = [
     title: "Escalation path and service levels",
     status: "drafted",
     answer:
-      "A named engagement lead, a documented escalation ladder with response targets by severity, and the executive who owns the relationship. Our two-timezone footprint is a genuine advantage here and is currently unstated. [CONFIRM: severity matrix and response targets]",
+      "A named engagement lead, a documented escalation ladder with response targets by severity, and the executive who owns the relationship. Our two-timezone footprint is a genuine advantage here and is currently unstated.", // TODO CONFIRM: severity matrix and response targets
     action: "Quick win. Drafting this costs days, not months.",
   },
   {

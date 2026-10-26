@@ -118,7 +118,7 @@ const Seo = ({
     ? `${keywords}, ${defaultKeywords.join(", ")}`
     : defaultKeywords.join(", ");
 
-  // "Trusted by leading enterprises worldwide" was the fallback description on
+  // An unverifiable "leading enterprises worldwide" line was the fallback description on
   // every page without its own — an unverifiable superlative shipped in the
   // metadata of a site whose entire premise is verifiability.
   const defaultDescription =

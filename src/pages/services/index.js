@@ -16,7 +16,7 @@ import { STOCK } from "@/data/stock";
 
    Copy corrected against the registries: the Figma described cleared personnel,
    air-gapped sovereign intelligence models, GovCloud and FedRAMP enclaves, a
-   15-day placement guarantee and a 98.2% retention SLA. None of that is
+   15-day placement guarantee and a retention-rate SLA. None of that is
    evidenced. Capability is described here as capability; nothing is presented
    as a delivered government outcome or an accredited environment. */
 
