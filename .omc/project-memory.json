@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1787665876918,
+  "lastScanned": 1792984130413,
   "projectRoot": "/Users/perfectumai/products/rounddigital-new",
   "techStack": {
     "languages": [
@@ -53,7 +53,7 @@
     "devCommand": "yarn dev",
     "scripts": {
       "dev": "next dev",
-      "build": "npm run check:claims && node scripts/generate-sitemap.mjs && next build",
+      "build": "npm run check:claims && node scripts/generate-sitemap.mjs && node scripts/generate-llms.mjs && next build",
       "start": "next start",
       "check:imports": "node scripts/verify-imports.mjs",
       "test": "node --test tests/*.mjs",
@@ -92,27 +92,27 @@
       "path": "docs",
       "purpose": "Documentation",
       "fileCount": 0,
-      "lastAccessed": 1787665876904,
+      "lastAccessed": 1792984130369,
       "keyFiles": []
     },
     "e2e": {
       "path": "e2e",
       "purpose": null,
-      "fileCount": 5,
-      "lastAccessed": 1787665876906,
+      "fileCount": 6,
+      "lastAccessed": 1792984130382,
       "keyFiles": [
         "accessibility.spec.mjs",
         "government-pages.spec.mjs",
         "print-output.spec.mjs",
         "sitemap-routes.spec.mjs",
-        "unearned-claims.spec.mjs"
+        "trust-spine.spec.mjs"
       ]
     },
     "playwright-report": {
       "path": "playwright-report",
       "purpose": null,
       "fileCount": 1,
-      "lastAccessed": 1787665876906,
+      "lastAccessed": 1792984130383,
       "keyFiles": [
         "index.html"
       ]
@@ -120,8 +120,8 @@
     "public": {
       "path": "public",
       "purpose": "Public files",
-      "fileCount": 17,
-      "lastAccessed": 1787665876906,
+      "fileCount": 18,
+      "lastAccessed": 1792984130385,
       "keyFiles": [
         "OG_IMAGE_INSTRUCTIONS.md",
         "arrow-right.svg",
@@ -133,10 +133,11 @@
     "scripts": {
       "path": "scripts",
       "purpose": "Build/utility scripts",
-      "fileCount": 3,
-      "lastAccessed": 1787665876906,
+      "fileCount": 4,
+      "lastAccessed": 1792984130388,
       "keyFiles": [
         "check-claims.mjs",
+        "generate-llms.mjs",
         "generate-sitemap.mjs",
         "verify-imports.mjs"
       ]
@@ -145,51 +146,41 @@
       "path": "src",
       "purpose": "Source code",
       "fileCount": 0,
-      "lastAccessed": 1787665876907,
+      "lastAccessed": 1792984130389,
       "keyFiles": []
     },
     "test-results": {
       "path": "test-results",
       "purpose": null,
       "fileCount": 1,
-      "lastAccessed": 1787665876907,
+      "lastAccessed": 1792984130391,
       "keyFiles": []
     },
     "tests": {
       "path": "tests",
       "purpose": "Test files",
-      "fileCount": 8,
-      "lastAccessed": 1787665876907,
+      "fileCount": 10,
+      "lastAccessed": 1792984130392,
       "keyFiles": [
         "claims.test.mjs",
+        "consent.test.mjs",
         "contrast.test.mjs",
         "credentials.test.mjs",
-        "facts.test.mjs",
-        "naics.test.mjs"
-      ]
-    },
-    "playwright-report/data": {
-      "path": "playwright-report/data",
-      "purpose": "Data files",
-      "fileCount": 2,
-      "lastAccessed": 1787665876907,
-      "keyFiles": [
-        "e00879c640685ac3a109c9217960880e5a849577.png",
-        "e8164dfffca4e7646e57d851a342bb5a08e9b48c.md"
+        "facts.test.mjs"
       ]
     },
     "src/components": {
       "path": "src/components",
       "purpose": "UI components",
       "fileCount": 0,
-      "lastAccessed": 1787665876908,
+      "lastAccessed": 1792984130398,
       "keyFiles": []
     },
     "src/data": {
       "path": "src/data",
       "purpose": "Data files",
-      "fileCount": 7,
-      "lastAccessed": 1787665876908,
+      "fileCount": 9,
+      "lastAccessed": 1792984130398,
       "keyFiles": [
         "blogs.js",
         "jobPositions.js",
@@ -199,17 +190,18 @@
     "src/lib": {
       "path": "src/lib",
       "purpose": "Library code",
-      "fileCount": 1,
-      "lastAccessed": 1787665876908,
+      "fileCount": 2,
+      "lastAccessed": 1792984130399,
       "keyFiles": [
-        "fonts.js"
+        "fonts.js",
+        "gtag.mjs"
       ]
     },
     "src/pages": {
       "path": "src/pages",
       "purpose": "Page components",
       "fileCount": 7,
-      "lastAccessed": 1787665876908,
+      "lastAccessed": 1792984130399,
       "keyFiles": [
         "404.js",
         "_app.js",
@@ -219,105 +211,21 @@
   },
   "hotPaths": [
     {
-      "path": "src/components/system/heroes.jsx",
-      "accessCount": 6,
-      "lastAccessed": 1787682564113,
-      "type": "file"
-    },
-    {
-      "path": "src/pages/index.js",
-      "accessCount": 4,
-      "lastAccessed": 1787684818467,
-      "type": "file"
-    },
-    {
-      "path": "src/styles/system.css",
+      "path": "src/content/claims.mjs",
       "accessCount": 3,
-      "lastAccessed": 1787670517099,
+      "lastAccessed": 1793029223092,
       "type": "file"
     },
     {
-      "path": "src/data/navigation.js",
-      "accessCount": 3,
-      "lastAccessed": 1787679760514,
-      "type": "file"
-    },
-    {
-      "path": "src/data/procurement.js",
+      "path": "src/components/system/ConsentBanner.jsx",
       "accessCount": 2,
-      "lastAccessed": 1787670116562,
+      "lastAccessed": 1793025601006,
       "type": "file"
     },
     {
-      "path": "home-1440-light-full.png",
+      "path": "src/content/site.config.mjs",
       "accessCount": 1,
-      "lastAccessed": 1787666026457,
-      "type": "file"
-    },
-    {
-      "path": "home-1440-light-viewport.png",
-      "accessCount": 1,
-      "lastAccessed": 1787666033428,
-      "type": "file"
-    },
-    {
-      "path": "src/components/system/JurisdictionBand.jsx",
-      "accessCount": 1,
-      "lastAccessed": 1787670172200,
-      "type": "file"
-    },
-    {
-      "path": "src/pages/government/where-we-can-contract.jsx",
-      "accessCount": 1,
-      "lastAccessed": 1787670345162,
-      "type": "file"
-    },
-    {
-      "path": "tests/jurisdictions.test.mjs",
-      "accessCount": 1,
-      "lastAccessed": 1787670735209,
-      "type": "file"
-    },
-    {
-      "path": "src/data/qualification.js",
-      "accessCount": 1,
-      "lastAccessed": 1787671157083,
-      "type": "file"
-    },
-    {
-      "path": "src/pages/government/vendor-qualification.jsx",
-      "accessCount": 1,
-      "lastAccessed": 1787671218049,
-      "type": "file"
-    },
-    {
-      "path": "e2e/trust-spine.spec.mjs",
-      "accessCount": 1,
-      "lastAccessed": 1787671346898,
-      "type": "file"
-    },
-    {
-      "path": "e2e/accessibility.spec.mjs",
-      "accessCount": 1,
-      "lastAccessed": 1787671473477,
-      "type": "file"
-    },
-    {
-      "path": "public/rd/logo-fd-t.png",
-      "accessCount": 1,
-      "lastAccessed": 1787679791780,
-      "type": "file"
-    },
-    {
-      "path": "PRODUCT.md",
-      "accessCount": 1,
-      "lastAccessed": 1787686264405,
-      "type": "file"
-    },
-    {
-      "path": "src/components/system/Nav.jsx",
-      "accessCount": 1,
-      "lastAccessed": 1787710251543,
+      "lastAccessed": 1792984541467,
       "type": "file"
     }
   ],
